@@ -1,50 +1,40 @@
 # Music Player Widget
+A desktop music player widget inspired by the iPod Nano style for Windows using a transparent screen floating directly on your desktop, with a click wheel for play/pause/next/prev controls.
 
-Widget music player desktop bergaya iPod Nano untuk Windows — layar transparan yang mengambang langsung di desktop, dengan click wheel untuk kontrol play/pause/next/prev.
+## Features
+- Play local audio files (mp3, wav, flac, m4a, ogg) along with cover art from ID3 tags.
+- Play YouTube links (single video or playlist) — audio-only, with the video thumbnail used as cover art.
+- Play Spotify links (track or playlist) without needing a Premium account or login: the Spotify link is only used to fetch metadata (title, artist, cover art) via the Spotify Web API, then the audio is searched for & streamed from YouTube — similar to how Discord music bots work.
+- Transparent, frameless, always-on-top widget that can be dragged and minimized to the taskbar.
+- A separate Control Panel for pasting links, browsing local files, managing the song queue, and configuring Spotify credentials.
 
-## Fitur
-
-- Putar file audio lokal (mp3, wav, flac, m4a, ogg) beserta cover art dari tag ID3.
-- Putar link YouTube (video tunggal atau playlist) — audio-only, thumbnail video dipakai sebagai cover art.
-- Putar link Spotify (track atau playlist) tanpa perlu akun Premium atau login: link Spotify hanya dipakai untuk mengambil metadata (judul, artis, cover art) lewat Spotify Web API, lalu audio-nya dicari & di-stream dari YouTube — mirip cara kerja bot musik Discord.
-- Widget transparan, frameless, always-on-top, bisa di-drag, dan bisa di-minimize ke taskbar.
-- Control Panel terpisah untuk paste link, browse file lokal, kelola antrian lagu, dan setting kredensial Spotify.
-
-## Prasyarat
-
+## Prerequisites
 - Windows 10/11
-- [Node.js](https://nodejs.org/) (versi LTS terbaru)
-- Koneksi internet saat pertama kali dijalankan (untuk auto-download binary `yt-dlp.exe`)
+- [Node.js](https://nodejs.org/) (latest LTS version)
+- An internet connection on first run (to auto-download the `yt-dlp.exe` binary)
 
-## Menjalankan (mode development)
-
+## Running (development mode)
 ```
 npm install
 npm start
 ```
-
-Ini akan membuka dua window: widget (layar kecil transparan) dan Control Panel.
+This opens two windows: the widget (small transparent screen) and the Control Panel.
 
 ## Build installer
-
 ```
 npm run dist
 ```
+An NSIS installer (`.exe`) will be generated in the `dist/` folder.
 
-Installer NSIS (`.exe`) akan dihasilkan di folder `dist/`.
+## Spotify setup (optional)
+The Spotify link feature requires a free Client ID & Client Secret from your own Spotify account (no Premium needed):
+1. Go to [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard), log in, and click **Create app**.
+2. Fill in **App name** and **App description** however you like. For the **Redirect URI**, enter `http://127.0.0.1:8888/callback` (Spotify requires it but this app never uses it). Check **Web API** under the APIs used.
+3. Once created, open the app's **Settings** to see the **Client ID**, and click **View client secret** for the **Client Secret**.
+4. Open the widget's Control Panel → **Spotify settings** section → enter the Client ID & Client Secret → **Save settings**.
 
-## Setup Spotify (opsional)
+Note: private Spotify playlist links or Spotify's built-in algorithmic playlists (Discover Weekly, Daily Mix, Release Radar, etc.) can't be accessed through third-party APIs — make sure the playlist is set to *public*, or use a single track link / YouTube link as an alternative.
 
-Fitur link Spotify butuh Client ID & Client Secret gratis dari akun Spotify kamu sendiri (tidak perlu Premium):
-
-1. Buka [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard), login, klik **Create app**.
-2. Isi **App name** dan **App description** bebas. Untuk **Redirect URI**, isi `http://127.0.0.1:8888/callback` (wajib diisi Spotify tapi tidak pernah dipakai aplikasi ini). Centang **Web API** di bagian API yang dipakai.
-3. Setelah dibuat, buka **Settings** app tersebut untuk melihat **Client ID**, dan klik **View client secret** untuk **Client Secret**.
-4. Buka Control Panel widget → bagian **Spotify settings** → masukkan Client ID & Client Secret → **Save settings**.
-
-Catatan: link playlist Spotify yang bersifat *private* atau playlist algoritmik bawaan Spotify (Discover Weekly, Daily Mix, Release Radar, dll) tidak bisa diakses lewat API pihak ketiga — pastikan playlist berstatus *public*, atau gunakan link track satuan / link YouTube sebagai alternatif.
-
-## Catatan
-
-- Saat ini hanya dikonfigurasi untuk Windows (fitur window transparan & build installer NSIS).
-- Tidak ada lisensi open-source pada proyek ini — seluruh hak cipta dipegang penulis.
+## Notes
+- Currently only configured for Windows (transparent window feature & NSIS installer build).
+- This project has no open-source license — all rights reserved by the author.
