@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Control Panel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Music Player Widget</h1>
+
+  <section>
+    <h2>Add a track or playlist</h2>
+    <div class="row">
+      <input type="text" id="link-input" placeholder="Paste a Spotify or YouTube link..." />
+      <button id="link-add-btn">Add</button>
+    </div>
+    <div class="row">
+      <button id="browse-btn">Browse local files...</button>
+    </div>
+    <div id="link-status" class="status"></div>
+  </section>
+
+  <section>
+    <h2>Queue</h2>
+    <ul id="queue-list" class="queue-list"></ul>
+  </section>
+
+  <section>
+    <h2>Now playing</h2>
+    <div id="now-playing" class="now-playing">Nothing playing</div>
+    <div class="row transport-row">
+      <button id="prev-btn">&#9664;&#9664;</button>
+      <button id="play-btn">&#9654; / &#10073;&#10073;</button>
+      <button id="next-btn">&#9654;&#9654;</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Spotify settings</h2>
+    <p class="hint">
+      Create a free app at
+      <a href="#" id="spotify-dashboard-link">developer.spotify.com/dashboard</a>
+      to get a Client ID and Client Secret. No login/Premium needed &mdash;
+      Spotify links are only used to look up track info; audio is streamed from a
+      matching YouTube result.
+    </p>
+    <div class="row">
+      <input type="text" id="client-id-input" placeholder="Spotify Client ID" />
+    </div>
+    <div class="row">
+      <input type="password" id="client-secret-input" placeholder="Spotify Client Secret" />
+    </div>
+    <div class="row">
+      <button id="save-settings-btn">Save settings</button>
+    </div>
+    <div id="settings-status" class="status"></div>
+  </section>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

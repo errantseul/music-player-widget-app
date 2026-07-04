@@ -1,0 +1,12 @@
+node_modules/
+dist/
+
+# yt-dlp binary is auto-downloaded on first run (see src/main/services/ytDlpBinary.js)
+resources/bin/
+
+# unrelated local tool state
+.qodo/
+
+# OS junk
+Thumbs.db
+.DS_Store
