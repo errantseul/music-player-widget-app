@@ -1,12 +1,11 @@
-# Music Player Widget
 A desktop music player widget inspired by the iPod Nano style for Windows using a transparent screen floating directly on your desktop, with a click wheel for play/pause/next/prev controls.
 
 ## Features
 - Play local audio files (mp3, wav, flac, m4a, ogg) along with cover art from ID3 tags.
 - Play YouTube links (single video or playlist) — audio-only, with the video thumbnail used as cover art.
 - Play Spotify links (track or playlist) without needing a Premium account or login: the Spotify link is only used to fetch metadata (title, artist, cover art) via the Spotify Web API, then the audio is searched for & streamed from YouTube — similar to how Discord music bots work.
-- Transparent, frameless, always-on-top widget that can be dragged and minimized to the taskbar.
-- A separate Control Panel for pasting links, browsing local files, managing the song queue, and configuring Spotify credentials.
+- Frameless, always-on-top widget that can be dragged and minimized to the taskbar.
+- A separate Control Panel for pasting links, browsing local files, and managing the song queue.
 
 ## Prerequisites
 - Windows 10/11
@@ -33,8 +32,8 @@ The Spotify link feature requires a free Client ID & Client Secret from your own
 3. Once created, open the app's **Settings** to see the **Client ID**, and click **View client secret** for the **Client Secret**.
 4. Open the widget's Control Panel → **Spotify settings** section → enter the Client ID & Client Secret → **Save settings**.
 
-Note: private Spotify playlist links or Spotify's built-in algorithmic playlists (Discover Weekly, Daily Mix, Release Radar, etc.) can't be accessed through third-party APIs — make sure the playlist is set to *public*, or use a single track link / YouTube link as an alternative.
+Note: the spotify methode doesnt work for me
 
 ## Notes
-- Currently only configured for Windows (transparent window feature & NSIS installer build).
-- This project has no open-source license — all rights reserved by the author.
+- Currently only configured for Windows
+
